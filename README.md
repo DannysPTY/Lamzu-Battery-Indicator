@@ -4,6 +4,10 @@
 ![Platform](https://img.shields.io/badge/platform-Windows-blue)
 ![License](https://img.shields.io/github/license/DannysPTY/Lamzu-Battery-Indicator)
 
+<img width="48" height="47" alt="image" src="https://github.com/user-attachments/assets/18839cbe-e52b-48c6-a324-91dca0e5fa44" />
+
+
+
 A lightweight Windows system tray utility that displays real-time battery level and charging status for the **LAMZU Pro 1K Receiver** (`0x3554:0xF50D`).
 
 > Inspired by the [lamzu-mouse-battery](https://noctalia.dev/plugins/community/lamzu-mouse-battery) community plugin for Noctalia (Linux).
