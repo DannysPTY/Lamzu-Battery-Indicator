@@ -1,70 +1,35 @@
-\# LAMZU Battery Tray (Windows)
+# LAMZU Battery Tray (Windows)
 
+A lightweight Windows system tray utility that displays real-time battery level and charging status for the **LAMZU Pro 1K Receiver** (`0x3554:0xF50D`).
 
+> Inspired by the [lamzu-mouse-battery](https://noctalia.dev/plugins/community/lamzu-mouse-battery) community plugin for Noctalia (Linux).
 
-Utilidad ligera para la bandeja del sistema de Windows que muestra en tiempo real el nivel de batería y estado de carga del receptor inalámbrico \*\*LAMZU Pro 1K Receiver\*\* (`0x3554:0xF50D`).
+## Features
+- Dynamic numeric battery indicator in the Windows system tray:
+  - **Green:** 21% – 100%
+  - **Yellow:** 11% – 20%
+  - **Red:** 0% – 10%
+  - **Gray (`?`):** Mouse asleep or disconnected
+- Automatic polling every 60 seconds, plus manual refresh from the right-click context menu.
+- No official vendor software required — queries the receiver directly over HID.
 
+## Tested Compatibility
+- **LAMZU Pro 1K Receiver** (`VID: 0x3554`, `PID: 0xF50D`, interface `usage_page=0xFF02`, `usage=0x02`).
+- Windows 10 / 11 (64-bit).
 
+## Quick Start (Executable)
+1. Download `LamzuBattery.exe` from the [Releases](../../releases) page.
+2. Run it — the battery icon will appear near the clock.
+3. *(Optional)* To launch on startup, press `Win + R`, type `shell:startup`, and place a shortcut to the `.exe` inside that folder.
 
-> Inspirado en el plugin de comunidad \[lamzu-mouse-battery](https://noctalia.dev/plugins/community/lamzu-mouse-battery) para Noctalia (Linux).
+## Run from Source
+- Clone the repository: `git clone https://github.com/TU_USUARIO/lamzu-battery-windows.git`
+- Enter the folder: `cd lamzu-battery-windows`
+- Install dependencies: `pip install -r requirements.txt`
+- Run the script: `python lamzu_tray.py` (or `pythonw lamzu_tray.py` to run without a console window).
 
+## Build the `.exe`
+`pyinstaller --onefile --noconsole --name LamzuBattery --hidden-import=pystray._win32 lamzu_tray.py`
 
-
-\## Características
-
-\- Indicador numérico dinámico en la bandeja del sistema:
-
-&#x20; - \*\*Verde:\*\* 21% – 100%
-
-&#x20; - \*\*Amarillo:\*\* 11% – 20%
-
-&#x20; - \*\*Rojo:\*\* 0% – 10%
-
-&#x20; - \*\*Gris (`?`):\*\* Mouse suspendido o desconectado
-
-\- Actualización automática cada 60 segundos o manual desde el menú contextual (\*Actualizar ahora\*).
-
-\- Sin necesidad de tener instalado el software oficial del mouse.
-
-
-
-\## Compatibilidad probada
-
-\- \*\*LAMZU Pro 1K Receiver\*\* (`VID: 0x3554`, `PID: 0xF50D`, interfaz `usage\_page=0xFF02`, `usage=0x02`).
-
-\- Windows 10 / 11.
-
-
-
-\## Uso rápido (Ejecutable)
-
-1\. Descarga `LamzuBattery.exe` desde la sección \[Releases](../../releases).
-
-2\. Ejecútalo (el ícono aparecerá junto al reloj).
-
-3\. \*(Opcional)\* Para que inicie con Windows, presiona `Win + R`, escribe `shell:startup` y coloca ahí un acceso directo al `.exe`.
-
-
-
-\## Ejecutar desde el código fuente
-
-\- Clona el repositorio: `git clone \[https://github.com/TU\_USUARIO/lamzu-battery-windows.git](https://github.com/TU\_USUARIO/lamzu-battery-windows.git)`
-
-\- Entra a la carpeta: `cd lamzu-battery-windows`
-
-\- Instala dependencias: `pip install -r requirements.txt`
-
-\- Ejecuta el script: `python lamzu\_tray.py` (o `pythonw lamzu\_tray.py` para ocultarlo sin consola).
-
-
-
-\## Compilar el `.exe`
-
-`pyinstaller --onefile --noconsole --name LamzuBattery --hidden-import=pystray.\_win32 lamzu\_tray.py`
-
-
-
-\## Licencia
-
+## License
 MIT License
-
