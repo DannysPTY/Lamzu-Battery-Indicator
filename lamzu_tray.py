@@ -13,7 +13,7 @@ QUERY = bytes([0x08, 0x04] + [0] * 14 + [0x49])
 POLL_SECONDS = 60
 LOW_THRESHOLD = 20
 
-state = {"level": None, "charging": False, "status": "Iniciando..."}
+state = {"level": None, "charging": False, "status": "Starting..."}
 
 
 def query_battery():
@@ -35,35 +35,35 @@ def query_battery():
                         return level, charging, name
             except Exception:
                 continue
-    return None, False, "No detectado / Suspendido"
+    return None, False, "Not detected / Asleep"
 
 
 def make_icon(level, charging):
-    # Lienzo con fondo blanco
+    # Canvas with white background
     img = Image.new("RGBA", (64, 64), (255, 255, 255, 255))
     draw = ImageDraw.Draw(img)
 
     text_color = "white"
 
     if level is None:
-        bg = (120, 120, 120, 255)  # Gris: desconectado / suspendido
+        bg = (120, 120, 120, 255)  # Gray: disconnected / asleep
         text = "?"
     elif level > 20:
-        bg = (46, 204, 113, 255)   # Verde: 100 a 21
+        bg = (46, 204, 113, 255)   # Green: 100 to 21
         text = f"{level}"
     elif level > 10:
-        bg = (241, 196, 15, 255)   # Amarillo: 20 a 11
+        bg = (241, 196, 15, 255)   # Yellow: 20 to 11
         text = f"{level}"
-        text_color = (30, 30, 30, 255)  # Texto oscuro para mejor contraste
+        text_color = (30, 30, 30, 255)  # Dark text for better contrast
     else:
-        bg = (231, 76, 60, 255)    # Rojo: 10 a 0
+        bg = (231, 76, 60, 255)    # Red: 10 to 0
         text = f"{level}"
 
-    # Cuadro de color redondeado dejando un borde blanco fino
+    # Rounded color box leaving a thin white border
     draw.rounded_rectangle([2, 2, 62, 62], radius=10, fill=bg)
 
     try:
-        # Tamaños aumentados para llenar mejor el espacio (3 dígitos vs 1-2 dígitos)
+        # Larger font sizes to better fill the icon (3 digits vs 1-2 digits)
         font_size = 36 if len(text) >= 3 else 50
         font = ImageFont.truetype("arialbd.ttf", font_size)
     except OSError:
@@ -74,16 +74,17 @@ def make_icon(level, charging):
     draw.text(((64 - w) / 2 - bbox[0], (64 - h) / 2 - bbox[1]), text, fill=text_color, font=font)
     return img
 
+
 def update_icon(icon):
     level, charging, name = query_battery()
     if level is not None:
         state["level"] = level
         state["charging"] = charging
-        estado = "Cargando" if charging else "Descargando"
-        state["status"] = f"{name}: {level}% ({estado})"
+        charging_status = "Charging" if charging else "Discharging"
+        state["status"] = f"{name}: {level}% ({charging_status})"
     else:
         state["status"] = (
-            f"{name} (último: {state['level']}%)"
+            f"{name} (last: {state['level']}%)"
             if state["level"] is not None
             else name
         )
@@ -103,8 +104,8 @@ def main():
     icon = pystray.Icon("lamzu_battery", make_icon(None, False), "LAMZU Battery")
 
     menu = pystray.Menu(
-        pystray.MenuItem("Actualizar ahora", lambda i, item: update_icon(i)),
-        pystray.MenuItem("Salir", lambda i, item: (stop_event.set(), i.stop())),
+        pystray.MenuItem("Refresh now", lambda i, item: update_icon(i)),
+        pystray.MenuItem("Exit", lambda i, item: (stop_event.set(), i.stop())),
     )
     icon.menu = menu
 
