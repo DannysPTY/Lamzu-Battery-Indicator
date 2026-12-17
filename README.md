@@ -1,5 +1,9 @@
 # LAMZU Battery Tray (Windows)
 
+![Release](https://img.shields.io/github/v/release/DannysPTY/Lamzu-Battery-Indicator)
+![Platform](https://img.shields.io/badge/platform-Windows-blue)
+![License](https://img.shields.io/github/license/DannysPTY/Lamzu-Battery-Indicator)
+
 A lightweight Windows system tray utility that displays real-time battery level and charging status for the **LAMZU Pro 1K Receiver** (`0x3554:0xF50D`).
 
 > Inspired by the [lamzu-mouse-battery](https://noctalia.dev/plugins/community/lamzu-mouse-battery) community plugin for Noctalia (Linux).
@@ -18,13 +22,13 @@ A lightweight Windows system tray utility that displays real-time battery level 
 - Windows 10 / 11 (64-bit).
 
 ## Quick Start (Executable)
-1. Download `LamzuBattery.exe` from the [Releases](../../releases) page.
+1. Download `LamzuBattery.exe` from the [Releases](https://github.com/DannysPTY/Lamzu-Battery-Indicator/releases) page.
 2. Run it — the battery icon will appear near the clock.
 3. *(Optional)* To launch on startup, press `Win + R`, type `shell:startup`, and place a shortcut to the `.exe` inside that folder.
 
 ## Run from Source
-- Clone the repository: `git clone https://github.com/TU_USUARIO/lamzu-battery-windows.git`
-- Enter the folder: `cd lamzu-battery-windows`
+- Clone the repository: `git clone https://github.com/DannysPTY/Lamzu-Battery-Indicator.git`
+- Enter the folder: `cd Lamzu-Battery-Indicator`
 - Install dependencies: `pip install -r requirements.txt`
 - Run the script: `python lamzu_tray.py` (or `pythonw lamzu_tray.py` to run without a console window).
 
